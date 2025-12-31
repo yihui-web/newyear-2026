@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 新年快乐 | Happy New Year</title>
+    <meta name="description" content="送给你的新年祝福">
+    <!-- 分享预览 Open Graph -->
+    <meta property="og:title" content="2026 新年快乐！">
+    <meta property="og:description" content="送给你的新年祝福，愿新年的每一天都充满希望与美好">
+    <meta property="og:image" content="share.jpg">
+    <meta property="og:type" content="website">
+    <!-- 微信分享 -->
+    <meta itemprop="name" content="2026 新年快乐！">
+    <meta itemprop="description" content="送给你的新年祝福">
+    <meta itemprop="image" content="share.jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 滚动进度条 -->
+    <div id="scroll-progress"></div>
+
+    <!-- 鼠标跟随特效 -->
+    <div id="cursor-glow"></div>
+
+    <!-- 加载动画 -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-year">
+                <span>2</span><span>0</span><span>2</span><span>5</span>
+            </div>
+            <div class="loader-text">正在准备惊喜...</div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- 粒子背景 -->
+    <canvas id="particles"></canvas>
+
+    <!-- 星空背景 -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+
+    <!-- 极光效果 -->
+    <div id="aurora"></div>
+
+    <!-- 雪花容器 -->
+    <div id="snow-container"></div>
+
+    <!-- 烟花画布 -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- 流星 -->
+    <div id="meteors"></div>
+
+    <!-- 主内容 -->
+    <div class="main-content">
+        <!-- 倒计时区域 -->
+        <section id="countdown-section">
+            <div class="greeting-text">
+                <span class="year-badge animate-glow">
+                    <i class="fas fa-sparkles"></i> 2025 → 2026 <i class="fas fa-sparkles"></i>
+                </span>
+            </div>
+            <h1 class="main-title">
+                <span class="title-line">新年倒计时</span>
+                <span class="title-sub">Countdown to 2026</span>
+            </h1>
+            <div id="countdown">
+                <div class="time-block" data-label="天">
+                    <div class="flip-card">
+                        <span id="days">00</span>
+                    </div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-block" data-label="时">
+                    <div class="flip-card">
+                        <span id="hours">00</span>
+                    </div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-block" data-label="分">
+                    <div class="flip-card">
+                        <span id="minutes">00</span>
+                    </div>
+                </div>
+                <div class="time-separator">:</div>
+                <div class="time-block" data-label="秒">
+                    <div class="flip-card">
+                        <span id="seconds">00</span>
+                    </div>
+                </div>
+            </div>
+            <div id="new-year-message" class="hidden">
+                <div class="celebrate-container">
+                    <h1 class="celebrate-text">
+                        <span>新</span><span>年</span><span>快</span><span>乐</span>
+                    </h1>
+                    <p class="celebrate-sub">Happy New Year 2026</p>
+                    <div class="celebrate-emoji">🎉🎊🎆🎇✨</div>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <span>向下滑动探索更多</span>
+            </div>
+        </section>
+
+        <!-- 祝福语区域 -->
+        <section id="wishes-section" class="fade-in-section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-heart"></i></div>
+                <h2 class="section-title">给你的新年寄语</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="wish-card">
+                <div class="wish-glow"></div>
+                <div class="wish-corner tl"></div>
+                <div class="wish-corner tr"></div>
+                <div class="wish-corner bl"></div>
+                <div class="wish-corner br"></div>
+                <p class="wish-text" id="typewriter-text"></p>
+                <div class="wish-author">—— 你的朋友</div>
+            </div>
+        </section>
+
+        <!-- 回忆时间轴 -->
+        <section id="memories-section" class="fade-in-section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-camera-retro"></i></div>
+                <h2 class="section-title">2025 我们的回忆</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"><i class="fas fa-snowflake"></i></div>
+                    <div class="timeline-date">一月 January</div>
+                    <div class="timeline-content">
+                        <div class="photo-placeholder" data-id="1">
+                            <div class="photo-inner">
+                                <i class="fas fa-image"></i>
+                                <span>添加照片</span>
+                            </div>
+                        </div>
+                        <p class="memory-text" contenteditable="true">点击编辑这段回忆...</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"><i class="fas fa-seedling"></i></div>
+                    <div class="timeline-date">春天 Spring</div>
+                    <div class="timeline-content">
+                        <div class="photo-placeholder" data-id="2">
+                            <div class="photo-inner">
+                                <i class="fas fa-image"></i>
+                                <span>添加照片</span>
+                            </div>
+                        </div>
+                        <p class="memory-text" contenteditable="true">点击编辑这段回忆...</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"><i class="fas fa-sun"></i></div>
+                    <div class="timeline-date">夏天 Summer</div>
+                    <div class="timeline-content">
+                        <div class="photo-placeholder" data-id="3">
+                            <div class="photo-inner">
+                                <i class="fas fa-image"></i>
+                                <span>添加照片</span>
+                            </div>
+                        </div>
+                        <p class="memory-text" contenteditable="true">点击编辑这段回忆...</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"><i class="fas fa-leaf"></i></div>
+                    <div class="timeline-date">秋天 Autumn</div>
+                    <div class="timeline-content">
+                        <div class="photo-placeholder" data-id="4">
+                            <div class="photo-inner">
+                                <i class="fas fa-image"></i>
+                                <span>添加照片</span>
+                            </div>
+                        </div>
+                        <p class="memory-text" contenteditable="true">点击编辑这段回忆...</p>
+                    </div>
+                </div>
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"><i class="fas fa-snowflake"></i></div>
+                    <div class="timeline-date">冬天 Winter</div>
+                    <div class="timeline-content">
+                        <div class="photo-placeholder" data-id="5">
+                            <div class="photo-inner">
+                                <i class="fas fa-image"></i>
+                                <span>添加照片</span>
+                            </div>
+                        </div>
+                        <p class="memory-text" contenteditable="true">点击编辑这段回忆...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新年愿望墙 -->
+        <section id="wish-wall-section" class="fade-in-section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-star"></i></div>
+                <h2 class="section-title">新年愿望墙</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="wish-input-area">
+                <div class="input-wrapper">
+                    <i class="fas fa-pen"></i>
+                    <input type="text" id="wish-input" placeholder="写下你的新年愿望..." maxlength="50">
+                </div>
+                <button id="add-wish-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>许愿</span>
+                </button>
+            </div>
+            <div id="wish-wall"></div>
+        </section>
+
+        <!-- 新年目标 -->
+        <section id="goals-section" class="fade-in-section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-flag"></i></div>
+                <h2 class="section-title">2026 新年目标</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="goals-container">
+                <div class="goal-card" style="--delay: 0">
+                    <div class="goal-icon">💪</div>
+                    <h3>健康</h3>
+                    <p contenteditable="true">坚持运动，保持健康</p>
+                    <div class="goal-progress">
+                        <div class="progress-bar" style="--progress: 0%"></div>
+                    </div>
+                </div>
+                <div class="goal-card" style="--delay: 1">
+                    <div class="goal-icon">📚</div>
+                    <h3>学习</h3>
+                    <p contenteditable="true">学习新技能，不断进步</p>
+                    <div class="goal-progress">
+                        <div class="progress-bar" style="--progress: 0%"></div>
+                    </div>
+                </div>
+                <div class="goal-card" style="--delay: 2">
+                    <div class="goal-icon">💰</div>
+                    <h3>财富</h3>
+                    <p contenteditable="true">努力工作，财源广进</p>
+                    <div class="goal-progress">
+                        <div class="progress-bar" style="--progress: 0%"></div>
+                    </div>
+                </div>
+                <div class="goal-card" style="--delay: 3">
+                    <div class="goal-icon">❤️</div>
+                    <h3>感情</h3>
+                    <p contenteditable="true">珍惜身边人，用心经营</p>
+                    <div class="goal-progress">
+                        <div class="progress-bar" style="--progress: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 签名墙 -->
+        <section id="signature-section" class="fade-in-section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-pen-fancy"></i></div>
+                <h2 class="section-title">留下你的名字</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="signature-area">
+                <canvas id="signature-canvas"></canvas>
+                <div class="signature-controls">
+                    <div class="color-picker">
+                        <button class="color-btn active" data-color="#ffd93d" style="background:#ffd93d"></button>
+                        <button class="color-btn" data-color="#ff6b6b" style="background:#ff6b6b"></button>
+                        <button class="color-btn" data-color="#6bcb77" style="background:#6bcb77"></button>
+                        <button class="color-btn" data-color="#4d96ff" style="background:#4d96ff"></button>
+                        <button class="color-btn" data-color="#fff" style="background:#fff"></button>
+                    </div>
+                    <div class="signature-btns">
+                        <button id="clear-signature" class="btn-secondary">
+                            <i class="fas fa-eraser"></i> 清除
+                        </button>
+                        <button id="save-signature" class="btn-primary">
+                            <i class="fas fa-save"></i> 保存
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="saved-signatures"></div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer>
+            <div class="footer-decoration">
+                <span>🎆</span><span>🎇</span><span>✨</span><span>🎉</span><span>🎊</span>
+            </div>
+            <p class="footer-text">Made with <span class="heart">❤</span> for you</p>
+            <p class="footer-year">2025 → 2026</p>
+            <div class="footer-wish">愿新年的每一天都充满希望与美好</div>
+        </footer>
+    </div>
+
+    <!-- 照片灯箱 -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <!-- 控制按钮组 -->
+    <div class="control-buttons">
+        <button id="fullscreen-btn" title="全屏模式">
+            <i class="fas fa-expand"></i>
+        </button>
+        <button id="share-btn" title="分享">
+            <i class="fas fa-share-alt"></i>
+        </button>
+        <button id="firework-settings-btn" title="烟花设置">
+            <i class="fas fa-cog"></i>
+        </button>
+        <button id="firework-btn" title="放烟花">
+            <i class="fas fa-fire"></i>
+        </button>
+        <button id="music-btn" title="播放/暂停音乐">
+            <i class="fas fa-music"></i>
+        </button>
+        <button id="snow-btn" title="开关雪花" class="active">
+            <i class="fas fa-snowflake"></i>
+        </button>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" title="返回顶部">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- 分享弹窗 -->
+    <div id="share-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>分享给朋友</h3>
+            <div class="share-buttons">
+                <button class="share-option" data-platform="wechat">
+                    <i class="fab fa-weixin"></i>
+                    <span>微信</span>
+                </button>
+                <button class="share-option" data-platform="weibo">
+                    <i class="fab fa-weibo"></i>
+                    <span>微博</span>
+                </button>
+                <button class="share-option" data-platform="qq">
+                    <i class="fab fa-qq"></i>
+                    <span>QQ</span>
+                </button>
+                <button class="share-option" data-platform="copy">
+                    <i class="fas fa-link"></i>
+                    <span>复制链接</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 倒计时音效 -->
+    <audio id="countdown-sound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="celebrate-sound" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/1966/1966-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 烟花设置面板 -->
+    <div id="firework-settings" class="settings-panel">
+        <div class="settings-header">
+            <span>🎆 烟花设置</span>
+            <button class="settings-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="settings-body">
+            <div class="setting-group">
+                <label>烟花形状</label>
+                <div class="shape-options">
+                    <button class="shape-btn active" data-shape="circle" title="圆形">⭕</button>
+                    <button class="shape-btn" data-shape="heart" title="心形">❤️</button>
+                    <button class="shape-btn" data-shape="star" title="星形">⭐</button>
+                    <button class="shape-btn" data-shape="random" title="随机">🎲</button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label>烟花颜色</label>
+                <div class="color-options">
+                    <button class="fw-color-btn active" data-color="rainbow" title="彩虹">🌈</button>
+                    <button class="fw-color-btn" data-color="red" title="红色" style="background:#ff6b6b"></button>
+                    <button class="fw-color-btn" data-color="gold" title="金色" style="background:#ffd93d"></button>
+                    <button class="fw-color-btn" data-color="blue" title="蓝色" style="background:#4d96ff"></button>
+                    <button class="fw-color-btn" data-color="green" title="绿色" style="background:#6bcb77"></button>
+                    <button class="fw-color-btn" data-color="pink" title="粉色" style="background:#ff69b4"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
